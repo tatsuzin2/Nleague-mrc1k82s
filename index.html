@@ -21,6 +21,7 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{margin:0;background:var(--ink);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.6}
 a{color:var(--gold-2)}
 .wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -47,6 +48,22 @@ nav a:hover,nav a:focus-visible{color:var(--fg);background:var(--panel);outline:
   radial-gradient(80% 120% at 85% 0%,rgba(216,178,90,.18),transparent 60%);pointer-events:none}
 .hero .wrap{position:relative;padding-block:40px 32px;display:grid;gap:28px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:end}
 .season{font-size:12px;letter-spacing:.3em;color:var(--gold);font-weight:700}
+.season-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.season-tab{display:grid;gap:0;text-align:left;background:var(--deep);color:var(--muted);border:1px solid var(--line);padding:7px 14px 6px;border-radius:2px;cursor:pointer;font:inherit;line-height:1.25}
+.season-tab b{font-size:14px;font-weight:900;color:var(--fg);letter-spacing:.04em}
+.season-tab span{font-family:var(--display);font-size:12px;letter-spacing:.1em}
+.season-tab.on{border-color:var(--gold);background:linear-gradient(180deg,#2a2413,#181408)}
+.season-tab.on b{color:var(--gold-2)}
+.season-tab:hover,.season-tab:focus-visible{border-color:var(--gold);outline:none}
+.empty-season{border:1px dashed var(--line);background:var(--deep);color:var(--muted);padding:28px 16px;text-align:center;font-size:13px;margin:0}
+.card-total{margin-top:auto;border-top:1px solid var(--line);padding:8px 12px 10px;background:rgba(255,255,255,.02)}
+.card-total-h{font-size:10px;color:var(--gold);letter-spacing:.08em;font-weight:700;margin-bottom:2px}
+.card-total-v{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:10px;color:var(--muted)}
+.card-total-v b{color:var(--fg);font-size:13px;font-weight:700;margin-right:2px}
+.dist.dim{opacity:.35}
+.card-total.solo{margin-top:0;border-top:0;background:none;padding-top:10px}
+.card-total.solo .card-total-v b{font-size:16px}
+.match-date .yr{font-family:var(--display);font-size:11px;letter-spacing:.08em;margin:0 0 2px}
 .hero h1{font-family:var(--display);font-weight:400;font-size:clamp(44px,8vw,88px);line-height:.95;margin:6px 0 10px;letter-spacing:.02em}
 .hero h1 span{color:var(--gold)}
 .hero h1 .n{color:var(--green-hi)}
@@ -196,6 +213,9 @@ footer .wrap{padding-block:20px;font-size:12px;color:var(--muted);display:flex;j
   .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .card-stats{padding:8px 8px 10px;gap:4px}
   .card-counts{padding:0 8px 10px}
+  .card-total{padding:7px 8px 9px}
+  .card-total-v{gap:2px 7px}
+  .season-tab{padding:6px 10px 5px}
   .card-nameplate{left:8px;right:8px;bottom:8px}
   .tbl-wrap{display:none}
   .slist{display:block;border:1px solid var(--line);background:var(--deep)}
@@ -236,12 +256,13 @@ footer .wrap{padding-block:20px;font-size:12px;color:var(--muted);display:flex;j
 <div class="hero" id="top">
   <div class="wrap">
     <div>
-      <div class="season">2026 REGULAR SEASON</div>
+      <div class="season" id="seasonLabel">SEASON</div>
       <h1 class="hero-logo"><img src="data:image/webp;base64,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" alt="Nリーグ N LEAGUE"></h1>
-      <p>きょー宅で開かれる麻雀リーグの公式成績ページ。順位表は、各試合の着順だけで決まります。</p>
+      <p>きょー宅で開かれる麻雀リーグの公式成績ページ。順位表は、各試合の着順だけで決まります。1年ごとに1期として集計します。</p>
+      <div class="season-tabs" id="seasonTabs" role="tablist" aria-label="シーズン"></div>
     </div>
     <div class="leader" aria-live="polite">
-      <div class="leader-label">現在の首位</div>
+      <div class="leader-label" id="leaderLabel">現在の首位</div>
       <div class="leader-name" id="leaderName">—</div>
       <div class="leader-stats">
         <div><b class="num" id="leaderAvg">—</b><span>平均着順</span></div>
@@ -262,7 +283,7 @@ footer .wrap{padding-block:20px;font-size:12px;color:var(--muted);display:flex;j
   <section id="standings">
     <div class="sec-head">
       <h2><em>STANDINGS</em>順位表</h2>
-      <p>見出しを押すと並べ替え</p>
+      <p><span data-season-name></span>・見出しを押すと並べ替え</p>
     </div>
     <div class="msort">
       <label for="msort">並べ替え</label>
@@ -294,6 +315,7 @@ footer .wrap{padding-block:20px;font-size:12px;color:var(--muted);display:flex;j
         <tbody></tbody>
       </table>
     </div>
+    <p class="empty-season" id="standEmpty" hidden></p>
     <div class="slist" id="standList"></div>
     <button class="more" id="refBtn" type="button" aria-expanded="false"></button>
     <p class="note">3試合以上出場した選手を平均着順の小さい順に並べています（同じ場合はトップ数の多い順）。2試合以下の選手は参考記録として、ボタンで表示できます。</p>
@@ -302,7 +324,7 @@ footer .wrap{padding-block:20px;font-size:12px;color:var(--muted);display:flex;j
   <section id="players">
     <div class="sec-head">
       <h2><em>PLAYERS</em>選手名鑑</h2>
-      <p>規定到達の選手（写真は順次追加）</p>
+      <p>通算3試合以上の選手・<span data-season-name></span>の順位順</p>
     </div>
     <div class="legend">
       <span><i class="f1"></i>1着</span><span><i class="f2"></i>2着</span><span><i class="f3"></i>3着</span><span><i class="f4"></i>4着</span>
@@ -313,12 +335,13 @@ footer .wrap{padding-block:20px;font-size:12px;color:var(--muted);display:flex;j
   <section id="matches">
     <div class="sec-head">
       <h2><em>RESULTS</em>試合結果</h2>
-      <p>新しい順・タップでメモ</p>
+      <p><span data-season-name></span>・新しい順・タップでメモ</p>
     </div>
     <div class="filter">
       <label for="who">選手で絞り込む</label>
       <select id="who"><option value="">全選手</option></select>
     </div>
+    <p class="empty-season" id="matchEmpty" hidden></p>
     <div class="matches" id="matchList"></div>
     <button class="more" id="moreBtn" type="button"></button>
   </section>
@@ -332,8 +355,9 @@ footer .wrap{padding-block:20px;font-size:12px;color:var(--muted);display:flex;j
       <div class="rule"><h3>三麻の扱い</h3><p>三人麻雀（三麻）の結果は集計に含めていません。4人で打った半荘だけで、その日の順位を決めています。</p></div>
       <div class="rule"><h3>試合結果の数字</h3><p>「点数のみ」の日は、その日の点数の増減の合計です（例：+30,400点）。「着順pt」の日は、用紙に書かれたポイントの合計です（点数を千点＝1ptにして、順位に応じたウマなどを足したもの。配分は日によって違います）。どちらもその日の順位を決めるためだけに使い、日をまたいで足し合わせてはいません。</p></div>
       <div class="rule"><h3>場代・オカ</h3><p>場代やオカを入れていない日も、用紙に書かれたとおりに扱っています。</p></div>
-      <div class="rule"><h3>規定試合数</h3><p>順位表の対象は3試合以上出場した選手です。</p></div>
-      <div class="rule"><h3>記録について</h3><p>用紙に年の記入がないため、日付は月/日で表示しています。10/23の試合は集計から外しています。</p></div>
+      <div class="rule"><h3>シーズン</h3><p>1年を1期として集計します。第1期は2026年、第2期は2027年です。順位表の上の切り替えで、各期と通算の成績を見られます。選手名鑑には、その期の成績と通算の成績を並べて載せています。</p></div>
+      <div class="rule"><h3>規定試合数</h3><p>順位表の対象は、その期に3試合以上出場した選手です。選手名鑑には、通算3試合以上の選手を載せています。</p></div>
+      <div class="rule"><h3>記録について</h3><p>第1期（2026年）の用紙には年の記入がないものが多いため、すべて2026年の試合として扱っています。2026年10/23の試合は集計から外しています。</p></div>
     </div>
   </section>
 </main>
@@ -347,48 +371,92 @@ footer .wrap{padding-block:20px;font-size:12px;color:var(--muted);display:flex;j
 
 <!-- 試合データ：[月-日, 選手名, 着順, 用紙の合計, 着順ポイントあり=1] -->
 <script id="nleague-data" type="application/json">
-{"updated":"2026-12-31","games":{"03-20":{"u":"点","n":["きょー","筒井","浅沼","本間"],"r":[[-200,-17900,13700,4400],[1200,-32000,35100,-4300],[14300,-3100,-6100,-5100]]},"03-28":{"u":"点","n":["うるし","きょー","筒井","浅沼"],"r":[[16000,-5300,13300,-24600],[4300,-6200,8100,-6200],[-4100,25000,-16800,-4100],[-6800,6700,-31500,31600],[-14400,3900,24100,-13600],[19600,11800,-13000,-18400]]},"04-25":{"u":"持ち点","n":["筒井","浅沼","松本","きょー"],"r":[[15600,27400,17200,39800],[36400,20500,18400,24700],[5900,32900,31300,29900],[34800,17600,19600,28000]]},"05-16":{"u":"点","n":["筒井","浅沼","きょー","田中"],"r":[[-18400,19000,-1400,800],[-9600,-5600,14200,1000]]},"05-31":{"u":"点","n":["田中","浅沼","本間","きょー"],"r":[[-15900,-200,-5200,21500],[-500,-1100,-3900,5500],[-2200,-13200,12800,2600]]},"06-06":{"u":"pt","n":["中西","なかじ","きょー","たつ"],"r":[[-34,-10,43,1],[-32,42,-13,3],[-2,-8,38,-28],[-32,-16,52,-4]]},"06-14":{"u":"点","n":["たつ","はる","関","きょー"],"r":[[-4900,6400,2700,-4200],[-7000,-12600,-1900,21500],[9900,-5200,1400,-6100]]},"06-20":{"u":"点","n":["タクボ","きょー","筒井","浅沼"],"r":[[-25100,-14300,31800,7600]]},"06-21":{"u":"pt","n":["中西","きょー","たつ","はる"],"r":[[-1,4,33,-56],[7,-14,-43,28],[-18,-31,0,31]]},"06-27":{"u":"点","n":["タクボ","きょー","浅沼","田中"],"r":[[-6300,18000,-27800,13300],[-25600,5500,23500,-4800],[-25900,11100,4400,10400]]},"07-19":{"u":"点","n":["浅沼","筒井","本間","きょー"],"r":[[-29400,800,20800,7800],[2600,4700,16900,-24200],[-23500,25600,-6200,4100],[9900,-19300,-2300,11700],[36700,600,-30700,-6600],[13100,-8500,25500,-30100]]},"07-24":{"u":"点","n":["きょー","筒井","田中","浅沼"],"r":[[12800,4000,18000,-34800],[4000,-3700,11200,-11500],[24300,-29200,7500,-2600]]},"07-25":{"u":"pt","n":["たつ","そうた","きょー","はる"],"r":[[47,-52,-13,-3],[-12,-19,7,34],[27,-4,-29,-14]]},"08-02":{"u":"pt","n":["きょー","中西","たつ","はる"],"r":[[-52,-3,-9,44],[4,40,-47,-17],[3,56,-60,-12],[46,-39,-17,-10],[-45,30,4,-9],[4,31,-45,-10]]},"08-09":{"u":"pt","n":["たつ","関","きょー","はる"],"r":[[12,-16,-50,36],[33,-8,2,-48],[2,-10,-40,28],[4,-43,25,-6]]},"08-11":{"u":"pt","n":["たつ","きょー","はる","中西"],"r":[[1,24,-20,-35],[5,-5,28,-45],[-14,28,-4,-31],[-47,28,4,4]]},"08-15":{"u":"pt","n":["中西","きょー","父","関"],"r":[[31,-10,3,-46],[27,-17,-31,1],[-4,-12,-26,21],[-31,-12,-17,40],[30,-38,3,-15],[32,-29,-15,-8]]},"09-05":{"u":"pt","n":["筒井","きょー","浅沼","漆谷"],"r":[[-1.9,33.6,-41.7,10.0],[10.1,45.5,-8.4,-47.2],[-15.6,-33.0,35.4,13.2],[-25.1,25.6,5.1,-5.6],[28.0,-4.6,-30.1,6.7],[-9.3,11.1,33.0,-34.8]]},"09-20":{"u":"点","n":["本間","きょー","浅沼","上村"],"r":[[-500,19200,-9400,-9300],[-6300,27900,-6400,-15200]]},"09-25":{"u":"点","n":["佐野","田中","きょー","浅沼"],"r":[[-16700,700,2200,13800],[-18000,-4800,21600,1200],[-19000,8100,-4100,15400]]},"09-26":{"u":"pt","n":["なかじ","きょー","中西","関"],"r":[[-20,-44,57,7],[43,6,-30,-19],[48,-37,9,-20],[-38,4,-20,54],[27,-23,60,-64]]},"10-10":{"u":"pt","n":["きょー","なかじ","中西","たつ"],"r":[[-1,-49,82,-32],[14,-22,45,-37],[62,4,-40,-26],[-26,-38,-4,68],[-42,10,48,-16]]},"10-25":{"u":"pt","n":["きょー","エル","はる","たつ"],"r":[[47,-8,-23,-37],[2,-20,28,-30],[27,-38,1,-6],[-2,-10,-33,25]]},"11-01":{"u":"pt","n":["たつ","きょー","中西","はる"],"r":[[0,-21,65,-44],[-17,4,-46,60],[-22,-48,13,57],[-44,56,-22,11]]},"07-12":{"u":"pt","n":["きょー","たつ","そうた","はる"],"r":[[38,-39,-16,-2]]},"10-30":{"u":"点","n":["田中","浅沼","佐野","きょー"],"r":[[11600,-11000,7000,-7600],[9400,15500,-16000,-9400],[5100,17700,-17600,-5200],[-2600,-4100,1600,5500]]},"11-13":{"u":"点","n":["筒井","きょー","浅沼","田中"],"r":[[-13500,-2400,11600,4300],[-7300,-4000,27900,-16600],[-3800,0,-4600,8400],[9900,900,-3900,-6900]]},"11-22":{"u":"pt","n":["たつ","きょー","なかじ","はる"],"r":[[5,50,-5,-50],[-39,55,9,-25],[-33,-11,44,0],[-2,-14,-43,59]]},"11-27":{"u":"持ち点","n":["筒井","松本","田中","きょー"],"r":[[24700,31000,17500,26800],[13000,25700,40400,20900],[55100,-800,15400,30300]]},"12-04":{"u":"pt","n":["松本","きょー","社長","浅沼"],"r":[[-23.1,16.0,21.0,-5.9],[5.9,12.2,2.4,-20.5],[-5.5,12.2,8.9,-20.6]]},"12-11":{"u":"pt","n":["佐野","田中","きょー","山川"],"r":[[14.5,-15.2,60.3,-62.8],[6.3,68.5,-15.6,-62.5],[-33.7,23.7,77.3,-67.3]]},"12-12":{"u":"pt","n":["中西","きょー","たつ","はる"],"r":[[-37,50,1,-14],[3,-10,53,-46],[51,-15,-29,-7],[-27,0,42,-15],[-28,43,-11,-4]]},"04-04":{"u":"点","n":["田中","きょー","浅沼","オザキ"],"r":[[-14000,1000,8000,5000],[3000,-2000,13000,-14000],[-6000,-2000,1000,7000]]},"12-27":{"u":"点","n":["本間","浅沼","田中","きょー"],"r":[[11200,5300,-22100,5600],[7000,-13500,-10900,17200],[11800,4900,-29300,12600]]},"12-31":{"u":"点","n":["関","関の父","きょー","父"],"r":[[-5900,-7900,23500,-9700],[-15100,-17100,17200,18000],[-10600,-15200,9000,16800]]}},"uma":{"09-05":"1着 +20 ／ 2着 +5 ／ 3着 −5 ／ 4着 −20","10-10":"1着 +20 ／ 2着 +10 ／ 3着 −10 ／ 4着 −20","10-25":"1着 +20 ／ 2着 +10 ／ 3着 −5 ／ 4着 −15","11-01":"1着 +50 ／ 2着 +10 ／ 3着 −10 ／ 4着 −30","11-22":"1着 +40 ／ 2着 0 ／ 3着 −5 ／ 4着 −15","12-11":"1着 +50 ／ 2着 +10 ／ 3着 −10 ／ 4着 −30","12-12":"1着 +40 ／ 2着 0 ／ 3着 −5 ／ 4着 −15"},"photos":{"たつ":"photos/tatsu.jpg","はる":"photos/haru.jpg","きょー":"photos/kyo.jpg","中西":"photos/nakanishi.jpg","浅沼":"photos/asanuma.jpg"},"results":[["03-20","浅沼",1,42.7,0],["03-20","きょー",2,15.3,0],["03-20","本間",3,-5.0,0],["03-20","筒井",4,-53.0,0],["03-28","きょー",1,35.9,0],["03-28","うるし",2,15.2,0],["03-28","筒井",3,-16.2,0],["03-28","浅沼",4,-35.3,0],["04-04","浅沼",1,22,0],["04-04","オザキ",2,-2,0],["04-04","きょー",3,-3,0],["04-04","田中",4,-17,0],["04-25","きょー",1,22.4,0],["04-25","浅沼",2,-1.6,0],["04-25","松本",3,-13.5,0],["04-25","筒井",4,-17.3,0],["05-16","浅沼",1,13.4,0],["05-16","きょー",2,12.8,0],["05-16","田中",3,1.8,0],["05-16","筒井",4,-28.0,0],["05-31","きょー",1,29.4,0],["05-31","本間",2,3.7,0],["05-31","浅沼",3,-14.5,0],["05-31","田中",4,-18.6,0],["06-06","きょー",1,120,1],["06-06","なかじ",2,8,1],["06-06","たつ",3,-28,1],["06-06","中西",4,-100,1],["06-14","きょー",1,11.2,0],["06-14","関",2,2.2,0],["06-14","たつ",3,-2.0,0],["06-14","はる",4,-11.4,0],["06-20","筒井",1,31.8,0],["06-20","浅沼",2,7.6,0],["06-20","きょー",3,-14.3,0],["06-20","タクボ",4,-25.1,0],["06-21","はる",1,3,1],["06-21","たつ",2,-10,1],["06-21","中西",3,-12,1],["06-21","きょー",4,-41,1],["06-27","きょー",1,34.6,0],["06-27","田中",2,18.9,0],["06-27","浅沼",3,0.1,0],["06-27","タクボ",4,-57.8,0],["07-12","きょー",1,38,1],["07-12","はる",2,-2,1],["07-12","そうた",3,-16,1],["07-12","たつ",4,-39,1],["07-19","本間",1,24.1,0],["07-19","浅沼",2,9.4,0],["07-19","筒井",3,3.9,0],["07-19","きょー",4,-37.3,0],["07-24","きょー",1,41.1,0],["07-24","田中",2,36.7,0],["07-24","筒井",3,-28.9,0],["07-24","浅沼",4,-48.9,0],["07-25","たつ",1,62,1],["07-25","はる",2,17,1],["07-25","きょー",3,-35,1],["07-25","そうた",4,-75,1],["08-02","中西",1,115,1],["08-02","はる",2,-14,1],["08-02","きょー",3,-40,1],["08-02","たつ",4,-174,1],["08-09","たつ",1,51,1],["08-09","はる",2,10,1],["08-09","きょー",3,-63,1],["08-09","関",4,-77,1],["08-11","きょー",1,75,1],["08-11","はる",2,8,1],["08-11","たつ",3,-55,1],["08-11","中西",4,-107,1],["08-15","中西",1,85,1],["08-15","関",2,-7,1],["08-15","父",3,-83,1],["08-15","きょー",4,-118,1],["09-05","きょー",1,78.2,1],["09-05","浅沼",2,-6.7,1],["09-05","筒井",3,-13.8,1],["09-05","漆谷",4,-57.7,1],["09-20","きょー",1,47.1,0],["09-20","本間",2,-7.0,0],["09-20","浅沼",3,-15.8,0],["09-20","上村",4,-24.5,0],["09-25","浅沼",1,30.4,0],["09-25","きょー",2,19.7,0],["09-25","田中",3,4.0,0],["09-25","佐野",4,-53.8,0],["09-26","中西",1,76,1],["09-26","なかじ",2,60,1],["09-26","関",3,-42,1],["09-26","きょー",4,-94,1],["10-10","中西",1,131,1],["10-10","きょー",2,7,1],["10-10","たつ",3,-43,1],["10-10","なかじ",4,-95,1],["10-25","きょー",1,74,1],["10-25","はる",2,19,1],["10-25","たつ",3,-48,1],["10-25","エル",4,-76,1],["10-30","田中",1,23.5,0],["10-30","浅沼",2,17.7,0],["10-30","きょー",3,-16.7,0],["10-30","佐野",4,-25.0,0],["11-01","はる",1,84,1],["11-01","中西",2,10,1],["11-01","きょー",3,-9,1],["11-01","たつ",4,-83,1],["11-13","浅沼",1,31.0,0],["11-13","きょー",2,-5.5,0],["11-13","田中",3,-10.8,0],["11-13","筒井",4,-14.7,0],["11-22","きょー",1,80,1],["11-22","なかじ",2,5,1],["11-22","はる",3,-16,1],["11-22","たつ",4,-69,1],["11-27","筒井",1,17.8,0],["11-27","きょー",2,3.0,0],["11-27","田中",3,-1.7,0],["11-27","松本",4,-19.1,0],["12-04","きょー",1,40.4,1],["12-04","社長",2,32.3,1],["12-04","松本",3,-22.7,1],["12-04","浅沼",4,-47.0,1],["12-11","きょー",1,122.0,1],["12-11","田中",2,77.0,1],["12-11","佐野",3,-12.9,1],["12-11","山川",4,-192.6,1],["12-12","きょー",1,68,1],["12-12","たつ",2,56,1],["12-12","中西",3,-38,1],["12-12","はる",4,-86,1],["12-27","きょー",1,35.4,0],["12-27","本間",2,30.0,0],["12-27","浅沼",3,-3.3,0],["12-27","田中",4,-62.3,0],["12-31","きょー",1,49.7,0],["12-31","父",2,25.1,0],["12-31","関",3,-31.6,0],["12-31","関の父",4,-40.2,0]]}
+{"updated":"2027-01-02","games":{"2026-03-20":{"u":"点","n":["きょー","筒井","浅沼","本間"],"r":[[-200,-17900,13700,4400],[1200,-32000,35100,-4300],[14300,-3100,-6100,-5100]]},"2026-03-28":{"u":"点","n":["うるし","きょー","筒井","浅沼"],"r":[[16000,-5300,13300,-24600],[4300,-6200,8100,-6200],[-4100,25000,-16800,-4100],[-6800,6700,-31500,31600],[-14400,3900,24100,-13600],[19600,11800,-13000,-18400]]},"2026-04-25":{"u":"持ち点","n":["筒井","浅沼","松本","きょー"],"r":[[15600,27400,17200,39800],[36400,20500,18400,24700],[5900,32900,31300,29900],[34800,17600,19600,28000]]},"2026-05-16":{"u":"点","n":["筒井","浅沼","きょー","田中"],"r":[[-18400,19000,-1400,800],[-9600,-5600,14200,1000]]},"2026-05-31":{"u":"点","n":["田中","浅沼","本間","きょー"],"r":[[-15900,-200,-5200,21500],[-500,-1100,-3900,5500],[-2200,-13200,12800,2600]]},"2026-06-06":{"u":"pt","n":["中西","なかじ","きょー","たつ"],"r":[[-34,-10,43,1],[-32,42,-13,3],[-2,-8,38,-28],[-32,-16,52,-4]]},"2026-06-14":{"u":"点","n":["たつ","はる","関","きょー"],"r":[[-4900,6400,2700,-4200],[-7000,-12600,-1900,21500],[9900,-5200,1400,-6100]]},"2026-06-20":{"u":"点","n":["タクボ","きょー","筒井","浅沼"],"r":[[-25100,-14300,31800,7600]]},"2026-06-21":{"u":"pt","n":["中西","きょー","たつ","はる"],"r":[[-1,4,33,-56],[7,-14,-43,28],[-18,-31,0,31]]},"2026-06-27":{"u":"点","n":["タクボ","きょー","浅沼","田中"],"r":[[-6300,18000,-27800,13300],[-25600,5500,23500,-4800],[-25900,11100,4400,10400]]},"2026-07-19":{"u":"点","n":["浅沼","筒井","本間","きょー"],"r":[[-29400,800,20800,7800],[2600,4700,16900,-24200],[-23500,25600,-6200,4100],[9900,-19300,-2300,11700],[36700,600,-30700,-6600],[13100,-8500,25500,-30100]]},"2026-07-24":{"u":"点","n":["きょー","筒井","田中","浅沼"],"r":[[12800,4000,18000,-34800],[4000,-3700,11200,-11500],[24300,-29200,7500,-2600]]},"2026-07-25":{"u":"pt","n":["たつ","そうた","きょー","はる"],"r":[[47,-52,-13,-3],[-12,-19,7,34],[27,-4,-29,-14]]},"2026-08-02":{"u":"pt","n":["きょー","中西","たつ","はる"],"r":[[-52,-3,-9,44],[4,40,-47,-17],[3,56,-60,-12],[46,-39,-17,-10],[-45,30,4,-9],[4,31,-45,-10]]},"2026-08-09":{"u":"pt","n":["たつ","関","きょー","はる"],"r":[[12,-16,-50,36],[33,-8,2,-48],[2,-10,-40,28],[4,-43,25,-6]]},"2026-08-11":{"u":"pt","n":["たつ","きょー","はる","中西"],"r":[[1,24,-20,-35],[5,-5,28,-45],[-14,28,-4,-31],[-47,28,4,4]]},"2026-08-15":{"u":"pt","n":["中西","きょー","父","関"],"r":[[31,-10,3,-46],[27,-17,-31,1],[-4,-12,-26,21],[-31,-12,-17,40],[30,-38,3,-15],[32,-29,-15,-8]]},"2026-09-05":{"u":"pt","n":["筒井","きょー","浅沼","漆谷"],"r":[[-1.9,33.6,-41.7,10.0],[10.1,45.5,-8.4,-47.2],[-15.6,-33.0,35.4,13.2],[-25.1,25.6,5.1,-5.6],[28.0,-4.6,-30.1,6.7],[-9.3,11.1,33.0,-34.8]]},"2026-09-20":{"u":"点","n":["本間","きょー","浅沼","上村"],"r":[[-500,19200,-9400,-9300],[-6300,27900,-6400,-15200]]},"2026-09-25":{"u":"点","n":["佐野","田中","きょー","浅沼"],"r":[[-16700,700,2200,13800],[-18000,-4800,21600,1200],[-19000,8100,-4100,15400]]},"2026-09-26":{"u":"pt","n":["なかじ","きょー","中西","関"],"r":[[-20,-44,57,7],[43,6,-30,-19],[48,-37,9,-20],[-38,4,-20,54],[27,-23,60,-64]]},"2026-10-10":{"u":"pt","n":["きょー","なかじ","中西","たつ"],"r":[[-1,-49,82,-32],[14,-22,45,-37],[62,4,-40,-26],[-26,-38,-4,68],[-42,10,48,-16]]},"2026-10-25":{"u":"pt","n":["きょー","エル","はる","たつ"],"r":[[47,-8,-23,-37],[2,-20,28,-30],[27,-38,1,-6],[-2,-10,-33,25]]},"2026-11-01":{"u":"pt","n":["たつ","きょー","中西","はる"],"r":[[0,-21,65,-44],[-17,4,-46,60],[-22,-48,13,57],[-44,56,-22,11]]},"2026-07-12":{"u":"pt","n":["きょー","たつ","そうた","はる"],"r":[[38,-39,-16,-2]]},"2026-10-30":{"u":"点","n":["田中","浅沼","佐野","きょー"],"r":[[11600,-11000,7000,-7600],[9400,15500,-16000,-9400],[5100,17700,-17600,-5200],[-2600,-4100,1600,5500]]},"2026-11-13":{"u":"点","n":["筒井","きょー","浅沼","田中"],"r":[[-13500,-2400,11600,4300],[-7300,-4000,27900,-16600],[-3800,0,-4600,8400],[9900,900,-3900,-6900]]},"2026-11-22":{"u":"pt","n":["たつ","きょー","なかじ","はる"],"r":[[5,50,-5,-50],[-39,55,9,-25],[-33,-11,44,0],[-2,-14,-43,59]]},"2026-11-27":{"u":"持ち点","n":["筒井","松本","田中","きょー"],"r":[[24700,31000,17500,26800],[13000,25700,40400,20900],[55100,-800,15400,30300]]},"2026-12-04":{"u":"pt","n":["松本","きょー","社長","浅沼"],"r":[[-23.1,16.0,21.0,-5.9],[5.9,12.2,2.4,-20.5],[-5.5,12.2,8.9,-20.6]]},"2026-12-11":{"u":"pt","n":["佐野","田中","きょー","山川"],"r":[[14.5,-15.2,60.3,-62.8],[6.3,68.5,-15.6,-62.5],[-33.7,23.7,77.3,-67.3]]},"2026-12-12":{"u":"pt","n":["中西","きょー","たつ","はる"],"r":[[-37,50,1,-14],[3,-10,53,-46],[51,-15,-29,-7],[-27,0,42,-15],[-28,43,-11,-4]]},"2026-04-04":{"u":"点","n":["田中","きょー","浅沼","オザキ"],"r":[[-14000,1000,8000,5000],[3000,-2000,13000,-14000],[-6000,-2000,1000,7000]]},"2026-12-27":{"u":"点","n":["本間","浅沼","田中","きょー"],"r":[[11200,5300,-22100,5600],[7000,-13500,-10900,17200],[11800,4900,-29300,12600]]},"2026-12-31":{"u":"点","n":["関","関の父","きょー","父"],"r":[[-5900,-7900,23500,-9700],[-15100,-17100,17200,18000],[-10600,-15200,9000,16800]]}},"uma":{"2026-09-05":"1着 +20 ／ 2着 +5 ／ 3着 −5 ／ 4着 −20","2026-10-10":"1着 +20 ／ 2着 +10 ／ 3着 −10 ／ 4着 −20","2026-10-25":"1着 +20 ／ 2着 +10 ／ 3着 −5 ／ 4着 −15","2026-11-01":"1着 +50 ／ 2着 +10 ／ 3着 −10 ／ 4着 −30","2026-11-22":"1着 +40 ／ 2着 0 ／ 3着 −5 ／ 4着 −15","2026-12-11":"1着 +50 ／ 2着 +10 ／ 3着 −10 ／ 4着 −30","2026-12-12":"1着 +40 ／ 2着 0 ／ 3着 −5 ／ 4着 −15"},"photos":{"たつ":"photos/tatsu.jpg","はる":"photos/haru.jpg","きょー":"photos/kyo.jpg","中西":"photos/nakanishi.jpg","浅沼":"photos/asanuma.jpg"},"results":[["2026-03-20","浅沼",1,42.7,0],["2026-03-20","きょー",2,15.3,0],["2026-03-20","本間",3,-5.0,0],["2026-03-20","筒井",4,-53.0,0],["2026-03-28","きょー",1,35.9,0],["2026-03-28","うるし",2,15.2,0],["2026-03-28","筒井",3,-16.2,0],["2026-03-28","浅沼",4,-35.3,0],["2026-04-04","浅沼",1,22,0],["2026-04-04","オザキ",2,-2,0],["2026-04-04","きょー",3,-3,0],["2026-04-04","田中",4,-17,0],["2026-04-25","きょー",1,22.4,0],["2026-04-25","浅沼",2,-1.6,0],["2026-04-25","松本",3,-13.5,0],["2026-04-25","筒井",4,-17.3,0],["2026-05-16","浅沼",1,13.4,0],["2026-05-16","きょー",2,12.8,0],["2026-05-16","田中",3,1.8,0],["2026-05-16","筒井",4,-28.0,0],["2026-05-31","きょー",1,29.4,0],["2026-05-31","本間",2,3.7,0],["2026-05-31","浅沼",3,-14.5,0],["2026-05-31","田中",4,-18.6,0],["2026-06-06","きょー",1,120,1],["2026-06-06","なかじ",2,8,1],["2026-06-06","たつ",3,-28,1],["2026-06-06","中西",4,-100,1],["2026-06-14","きょー",1,11.2,0],["2026-06-14","関",2,2.2,0],["2026-06-14","たつ",3,-2.0,0],["2026-06-14","はる",4,-11.4,0],["2026-06-20","筒井",1,31.8,0],["2026-06-20","浅沼",2,7.6,0],["2026-06-20","きょー",3,-14.3,0],["2026-06-20","タクボ",4,-25.1,0],["2026-06-21","はる",1,3,1],["2026-06-21","たつ",2,-10,1],["2026-06-21","中西",3,-12,1],["2026-06-21","きょー",4,-41,1],["2026-06-27","きょー",1,34.6,0],["2026-06-27","田中",2,18.9,0],["2026-06-27","浅沼",3,0.1,0],["2026-06-27","タクボ",4,-57.8,0],["2026-07-12","きょー",1,38,1],["2026-07-12","はる",2,-2,1],["2026-07-12","そうた",3,-16,1],["2026-07-12","たつ",4,-39,1],["2026-07-19","本間",1,24.1,0],["2026-07-19","浅沼",2,9.4,0],["2026-07-19","筒井",3,3.9,0],["2026-07-19","きょー",4,-37.3,0],["2026-07-24","きょー",1,41.1,0],["2026-07-24","田中",2,36.7,0],["2026-07-24","筒井",3,-28.9,0],["2026-07-24","浅沼",4,-48.9,0],["2026-07-25","たつ",1,62,1],["2026-07-25","はる",2,17,1],["2026-07-25","きょー",3,-35,1],["2026-07-25","そうた",4,-75,1],["2026-08-02","中西",1,115,1],["2026-08-02","はる",2,-14,1],["2026-08-02","きょー",3,-40,1],["2026-08-02","たつ",4,-174,1],["2026-08-09","たつ",1,51,1],["2026-08-09","はる",2,10,1],["2026-08-09","きょー",3,-63,1],["2026-08-09","関",4,-77,1],["2026-08-11","きょー",1,75,1],["2026-08-11","はる",2,8,1],["2026-08-11","たつ",3,-55,1],["2026-08-11","中西",4,-107,1],["2026-08-15","中西",1,85,1],["2026-08-15","関",2,-7,1],["2026-08-15","父",3,-83,1],["2026-08-15","きょー",4,-118,1],["2026-09-05","きょー",1,78.2,1],["2026-09-05","浅沼",2,-6.7,1],["2026-09-05","筒井",3,-13.8,1],["2026-09-05","漆谷",4,-57.7,1],["2026-09-20","きょー",1,47.1,0],["2026-09-20","本間",2,-7.0,0],["2026-09-20","浅沼",3,-15.8,0],["2026-09-20","上村",4,-24.5,0],["2026-09-25","浅沼",1,30.4,0],["2026-09-25","きょー",2,19.7,0],["2026-09-25","田中",3,4.0,0],["2026-09-25","佐野",4,-53.8,0],["2026-09-26","中西",1,76,1],["2026-09-26","なかじ",2,60,1],["2026-09-26","関",3,-42,1],["2026-09-26","きょー",4,-94,1],["2026-10-10","中西",1,131,1],["2026-10-10","きょー",2,7,1],["2026-10-10","たつ",3,-43,1],["2026-10-10","なかじ",4,-95,1],["2026-10-25","きょー",1,74,1],["2026-10-25","はる",2,19,1],["2026-10-25","たつ",3,-48,1],["2026-10-25","エル",4,-76,1],["2026-10-30","田中",1,23.5,0],["2026-10-30","浅沼",2,17.7,0],["2026-10-30","きょー",3,-16.7,0],["2026-10-30","佐野",4,-25.0,0],["2026-11-01","はる",1,84,1],["2026-11-01","中西",2,10,1],["2026-11-01","きょー",3,-9,1],["2026-11-01","たつ",4,-83,1],["2026-11-13","浅沼",1,31.0,0],["2026-11-13","きょー",2,-5.5,0],["2026-11-13","田中",3,-10.8,0],["2026-11-13","筒井",4,-14.7,0],["2026-11-22","きょー",1,80,1],["2026-11-22","なかじ",2,5,1],["2026-11-22","はる",3,-16,1],["2026-11-22","たつ",4,-69,1],["2026-11-27","筒井",1,17.8,0],["2026-11-27","きょー",2,3.0,0],["2026-11-27","田中",3,-1.7,0],["2026-11-27","松本",4,-19.1,0],["2026-12-04","きょー",1,40.4,1],["2026-12-04","社長",2,32.3,1],["2026-12-04","松本",3,-22.7,1],["2026-12-04","浅沼",4,-47.0,1],["2026-12-11","きょー",1,122.0,1],["2026-12-11","田中",2,77.0,1],["2026-12-11","佐野",3,-12.9,1],["2026-12-11","山川",4,-192.6,1],["2026-12-12","きょー",1,68,1],["2026-12-12","たつ",2,56,1],["2026-12-12","中西",3,-38,1],["2026-12-12","はる",4,-86,1],["2026-12-27","きょー",1,35.4,0],["2026-12-27","本間",2,30.0,0],["2026-12-27","浅沼",3,-3.3,0],["2026-12-27","田中",4,-62.3,0],["2026-12-31","きょー",1,49.7,0],["2026-12-31","父",2,25.1,0],["2026-12-31","関",3,-31.6,0],["2026-12-31","関の父",4,-40.2,0]]}
 </script>
 
 <script>
 (function(){
   const QUAL = 3;
   const raw = JSON.parse(document.getElementById('nleague-data').textContent);
-  const R = raw.results.map(([d,name,rank,score,pt]) => ({d,name,rank,score,pt}));
-  const md = (d) => { const [m,day] = d.split('-'); return `${+m}/${+day}`; };
+  const ALL = raw.results.map(([d,name,rank,score,pt]) => ({d,name,rank,score,pt}));
+  const md = (d) => { const [y,m,day] = d.split('-'); return `${+m}/${+day}`; };
   const pct = (v) => (v*100).toFixed(1) + '%';
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const GAMES = raw.games || {}; const UMA = raw.uma || {}; const PHOTOS = raw.photos || {};
+  const FIRST_YEAR = 2026;
+  const thisYear = Math.max(new Date().getFullYear(), ...ALL.map(r => +r.d.slice(0,4)));
+  const SEASONS = [];
+  for (let y = thisYear; y >= FIRST_YEAR; y--) SEASONS.push({id: String(y), label: `第${y - FIRST_YEAR + 1}期`, sub: String(y)});
+  SEASONS.push({id: 'all', label: '通算', sub: `${FIRST_YEAR}–`});
 
-  // games
-  const games = new Map();
-  for (const r of R) { if (!games.has(r.d)) games.set(r.d, []); games.get(r.d).push(r); }
-  const dates = [...games.keys()].sort();
-  for (const g of games.values()) g.sort((a,b) => a.rank - b.rank);
-
-  // players
-  const P = new Map();
-  for (const d of dates) for (const r of games.get(d)) {
-    const p = P.get(r.name) || {name:r.name, n:0, c1:0, c2:0, c3:0, c4:0, sum:0, seq:[]};
-    p.n++; p.sum += r.rank; p['c'+r.rank]++; p.seq.push(r.rank); P.set(r.name, p);
+  function compute(rows){
+    const games = new Map();
+    for (const r of rows) { if (!games.has(r.d)) games.set(r.d, []); games.get(r.d).push(r); }
+    const dates = [...games.keys()].sort();
+    for (const g of games.values()) g.sort((a,b) => a.rank - b.rank);
+    const P = new Map();
+    for (const d of dates) for (const r of games.get(d)) {
+      const p = P.get(r.name) || {name:r.name, n:0, c1:0, c2:0, c3:0, c4:0, sum:0, seq:[]};
+      p.n++; p.sum += r.rank; p['c'+r.rank]++; p.seq.push(r.rank); P.set(r.name, p);
+    }
+    const players = [...P.values()].map(p => ({...p,
+      avg: p.sum/p.n, topRate: p.c1/p.n, rentai: (p.c1+p.c2)/p.n, avoid: 1 - p.c4/p.n,
+      q: p.n >= QUAL, form: p.seq.slice(-10)}));
+    const official = players.filter(p => p.q).sort((a,b) => a.avg-b.avg || b.c1-a.c1 || b.n-a.n);
+    official.forEach((p,i) => p.pos = i+1);
+    const others = players.filter(p => !p.q).sort((a,b) => b.n-a.n || a.avg-b.avg);
+    others.forEach(p => p.pos = null);
+    return {games, dates, players, official, others, byName: new Map(players.map(p => [p.name, p]))};
   }
-  const players = [...P.values()].map(p => ({...p,
-    avg: p.sum/p.n, topRate: p.c1/p.n, rentai: (p.c1+p.c2)/p.n, avoid: 1 - p.c4/p.n,
-    q: p.n >= QUAL, form: p.seq.slice(-10)}));
-  const official = players.filter(p => p.q).sort((a,b) => a.avg-b.avg || b.c1-a.c1 || b.n-a.n);
-  official.forEach((p,i) => p.pos = i+1);
-  const others = players.filter(p => !p.q).sort((a,b) => b.n-a.n || a.avg-b.avg);
-  others.forEach(p => p.pos = null);
+  const TOTAL = compute(ALL);
+  const BY_SEASON = {all: TOTAL};
+  for (const s of SEASONS) if (s.id !== 'all') BY_SEASON[s.id] = compute(ALL.filter(r => r.d.startsWith(s.id + '-')));
+
+  let cur = SEASONS[0].id;
+  const fromHash = location.hash.replace('#','').replace(/^s/,'');
+  if (BY_SEASON[fromHash]) cur = fromHash;
+
+  // season tabs
+  const tabs = document.getElementById('seasonTabs');
+  function renderTabs(){
+    tabs.replaceChildren();
+    for (const s of SEASONS) {
+      const b = el('button','season-tab' + (s.id === cur ? ' on' : ''));
+      b.type = 'button'; b.setAttribute('role','tab'); b.setAttribute('aria-selected', s.id === cur);
+      b.appendChild(el('b','',s.label)); b.appendChild(el('span','',s.sub));
+      b.addEventListener('click', () => { if (cur === s.id) return; cur = s.id; try { history.replaceState(null,'','#s'+s.id); } catch(e){} showAll = false; who.value = ''; renderAll(); });
+      tabs.appendChild(b);
+    }
+  }
+  const seasonName = () => { const s = SEASONS.find(x => x.id === cur); return s.id === 'all' ? '通算' : `${s.label}（${s.sub}）`; };
 
   // hero
-  const L = official[0];
-  document.getElementById('leaderName').textContent = L.name;
-  document.getElementById('leaderAvg').textContent = L.avg.toFixed(2);
-  document.getElementById('leaderTop').textContent = L.c1;
-  document.getElementById('leaderN').textContent = L.n;
-  document.getElementById('kGames').textContent = dates.length;
-  document.getElementById('kPlayers').textContent = players.length;
-  document.getElementById('kQualified').textContent = official.length;
-  document.getElementById('kLatest').textContent = md(dates[dates.length-1]);
+  function renderHero(S){
+    const s = SEASONS.find(x => x.id === cur);
+    document.getElementById('seasonLabel').textContent = s.id === 'all' ? `ALL TIME ${FIRST_YEAR}–${thisYear}` : `SEASON ${s.id - FIRST_YEAR + 1} · ${s.id}`;
+    const L = S.official[0];
+    const label = document.getElementById('leaderLabel');
+    if (L) {
+      const done = s.id !== 'all' && +s.id < thisYear;
+      label.textContent = s.id === 'all' ? '通算の首位' : (done ? `${s.label} 優勝` : `${s.label} 現在の首位`);
+      document.getElementById('leaderName').textContent = L.name;
+      document.getElementById('leaderAvg').textContent = L.avg.toFixed(2);
+      document.getElementById('leaderTop').textContent = L.c1;
+      document.getElementById('leaderN').textContent = L.n;
+    } else {
+      const prev = BY_SEASON[String(+s.id - 1)];
+      const champ = prev && prev.official[0];
+      label.textContent = `${s.label} 開幕前`;
+      document.getElementById('leaderName').textContent = champ ? `前期優勝 ${champ.name}` : 'まだ試合がありません';
+      document.getElementById('leaderAvg').textContent = champ ? champ.avg.toFixed(2) : '—';
+      document.getElementById('leaderTop').textContent = champ ? champ.c1 : '—';
+      document.getElementById('leaderN').textContent = champ ? champ.n : '—';
+    }
+    document.getElementById('kGames').textContent = S.dates.length;
+    document.getElementById('kPlayers').textContent = S.players.length;
+    document.getElementById('kQualified').textContent = S.official.length;
+    document.getElementById('kLatest').textContent = S.dates.length ? md(S.dates[S.dates.length-1]) : '—';
+  }
   document.getElementById('updated').textContent = '最終更新 ' + raw.updated.replace(/-/g,'.');
 
   // standings
@@ -396,8 +464,9 @@ footer .wrap{padding-block:20px;font-size:12px;color:var(--muted);display:flex;j
   const formCell = (seq) => { const s = el('span','form'); for (const k of seq) s.appendChild(el('i','f'+k,k)); return s; };
   let sortKey = 'pos', sortDir = 1, showRef = false;
   const refBtn = document.getElementById('refBtn');
-  refBtn.textContent = `参考記録（2試合以下の${others.length}人）を表示`;
-  refBtn.addEventListener('click', () => { showRef = !showRef; refBtn.textContent = showRef ? '参考記録を隠す' : `参考記録（2試合以下の${others.length}人）を表示`; refBtn.setAttribute('aria-expanded', showRef); renderTable(); });
+  const standEmpty = document.getElementById('standEmpty');
+  const tblWrap = document.querySelector('.tbl-wrap');
+  refBtn.addEventListener('click', () => { showRef = !showRef; renderTable(); });
   const slist = document.getElementById('standList');
   const msort = document.getElementById('msort');
   function mobileRow(p){
@@ -418,14 +487,23 @@ footer .wrap{padding-block:20px;font-size:12px;color:var(--muted);display:flex;j
     return row;
   }
   function renderTable(){
+    const S = BY_SEASON[cur];
     tbody.replaceChildren(); slist.replaceChildren();
+    const empty = S.players.length === 0;
+    standEmpty.hidden = !empty; tblWrap.hidden = empty; slist.hidden = empty;
+    document.querySelector('#standings .note').hidden = empty;
+    document.querySelector('.msort').hidden = empty;
+    refBtn.hidden = empty || S.others.length === 0;
+    refBtn.textContent = showRef ? '参考記録を隠す' : `参考記録（2試合以下の${S.others.length}人）を表示`;
+    refBtn.setAttribute('aria-expanded', showRef);
+    if (empty) { standEmpty.textContent = `${seasonName()}はまだ試合がありません。最初の試合の記録用紙が届きしだい、ここに順位表が出ます。`; return; }
     msort.value = ['pos','n','c1','topRate','rentai','avoid'].includes(sortKey) ? sortKey : 'pos';
     const cmp = (a,b) => {
       if (sortKey === 'pos') return 0;
       const va = a[sortKey], vb = b[sortKey];
       return (typeof va === 'string' ? va.localeCompare(vb,'ja') : va - vb) * sortDir;
     };
-    const blocks = sortKey === 'pos' ? [official, others] : [[...official].sort(cmp), [...others].sort(cmp)];
+    const blocks = sortKey === 'pos' ? [S.official, S.others] : [[...S.official].sort(cmp), [...S.others].sort(cmp)];
     blocks.forEach((list, bi) => list.forEach((p, i) => {
       const tr = el('tr', p.q ? '' : 'ref');
       if (!p.q && !showRef) tr.hidden = true;
@@ -460,54 +538,91 @@ footer .wrap{padding-block:20px;font-size:12px;color:var(--muted);display:flex;j
     th.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
   });
   msort.addEventListener('change', () => { sortKey = msort.value; sortDir = sortKey === 'pos' ? 1 : -1; renderTable(); });
-  renderTable();
 
   // player cards
   const cards = document.getElementById('cards');
   const colors = ['var(--r1)','var(--r2)','var(--r3)','var(--r4)'];
-  const PHOTOS = raw.photos || {};
   const SIL = '<svg viewBox="0 0 100 110" aria-hidden="true"><circle cx="50" cy="36" r="22" fill="#3a4865"/><path d="M8 110c0-26 19-42 42-42s42 16 42 42z" fill="#3a4865"/></svg>';
-  for (const p of official) {
-    const c = el('article', 'card' + (p.pos <= 3 ? ' q'+p.pos : ''));
-    const ph = el('div','card-photo');
-    if (PHOTOS[p.name]) { const img = new Image(); img.src = PHOTOS[p.name]; img.alt = p.name; img.loading = 'lazy'; ph.appendChild(img); }
-    else ph.insertAdjacentHTML('beforeend', SIL);
-    ph.appendChild(el('div','card-rank',p.pos));
-    const np = el('div','card-nameplate'); np.appendChild(el('div','card-name',p.name)); np.appendChild(el('div','card-sub',`${p.n}試合 · ${p.c1}トップ`));
-    ph.appendChild(np);
-    c.appendChild(ph);
-    const dist = el('div','dist'); dist.setAttribute('aria-label', `着順の割合 1着${p.c1} 2着${p.c2} 3着${p.c3} 4着${p.c4}`);
-    [p.c1,p.c2,p.c3,p.c4].forEach((v,i) => { const s2 = el('span'); s2.style.width = (v/p.n*100)+'%'; s2.style.background = colors[i]; dist.appendChild(s2); });
-    c.appendChild(dist);
-    const st = el('div','card-stats');
-    [['平均着順',p.avg.toFixed(2)],['連対率',pct(p.rentai)],['ラス回避',pct(p.avoid)]].forEach(([k,v]) => { const d = el('div'); d.appendChild(el('b','num',v)); d.appendChild(el('span','',k)); st.appendChild(d); });
-    c.appendChild(st);
-    const cc = el('div','card-counts');
-    [p.c1,p.c2,p.c3,p.c4].forEach((v,i) => { const sp = el('span'); sp.appendChild(el('i','f'+(i+1))); sp.appendChild(document.createTextNode(`${i+1}着${v}`)); cc.appendChild(sp); });
-    c.appendChild(cc);
-    cards.appendChild(c);
+  function statRow(cls, p){
+    const st = el('div', cls);
+    [['平均着順', p ? p.avg.toFixed(2) : '—'],['連対率', p ? pct(p.rentai) : '—'],['ラス回避', p ? pct(p.avoid) : '—']].forEach(([k,v]) => { const d = el('div'); d.appendChild(el('b','num',v)); d.appendChild(el('span','',k)); st.appendChild(d); });
+    return st;
+  }
+  function renderCards(){
+    const S = BY_SEASON[cur];
+    const isAll = cur === 'all';
+    cards.replaceChildren();
+    const list = TOTAL.players.filter(p => p.n >= QUAL).sort((a,b) => {
+      const sa = S.byName.get(a.name), sb = S.byName.get(b.name);
+      const ka = sa && sa.pos ? sa.pos : (sa ? 500 + sa.avg : 1000 + a.avg);
+      const kb = sb && sb.pos ? sb.pos : (sb ? 500 + sb.avg : 1000 + b.avg);
+      return ka - kb;
+    });
+    for (const t of list) {
+      const s = S.byName.get(t.name);
+      const main = isAll ? t : s;
+      const c = el('article', 'card' + (s && s.pos && s.pos <= 3 ? ' q'+s.pos : ''));
+      const ph = el('div','card-photo');
+      if (PHOTOS[t.name]) { const img = new Image(); img.src = PHOTOS[t.name]; img.alt = t.name; img.loading = 'lazy'; ph.appendChild(img); }
+      else ph.insertAdjacentHTML('beforeend', SIL);
+      ph.appendChild(el('div','card-rank', s && s.pos ? s.pos : '—'));
+      const np = el('div','card-nameplate'); np.appendChild(el('div','card-name',t.name));
+      np.appendChild(el('div','card-sub', isAll ? `通算 ${t.n}試合 · ${t.c1}トップ` : (s ? `${SEASONS.find(x => x.id === cur).label} ${s.n}試合 · ${s.c1}トップ` : `${SEASONS.find(x => x.id === cur).label} 未出場`)));
+      ph.appendChild(np);
+      c.appendChild(ph);
+      const src = main || t;
+      const dist = el('div','dist' + (main ? '' : ' dim')); dist.setAttribute('aria-label', `着順の割合 1着${src.c1} 2着${src.c2} 3着${src.c3} 4着${src.c4}`);
+      [src.c1,src.c2,src.c3,src.c4].forEach((v,i) => { const s2 = el('span'); s2.style.width = (v/src.n*100)+'%'; s2.style.background = colors[i]; dist.appendChild(s2); });
+      c.appendChild(dist);
+      if (main) c.appendChild(statRow('card-stats', main));
+      if (main) {
+        const cc = el('div','card-counts');
+        [main.c1,main.c2,main.c3,main.c4].forEach((v,i) => { const sp = el('span'); sp.appendChild(el('i','f'+(i+1))); sp.appendChild(document.createTextNode(`${i+1}着${v}`)); cc.appendChild(sp); });
+        c.appendChild(cc);
+      }
+      if (!isAll) {
+        const tt = el('div','card-total' + (main ? '' : ' solo'));
+        tt.appendChild(el('div','card-total-h', `通算（${FIRST_YEAR}–）`));
+        const line = el('div','card-total-v');
+        [[`${t.n}`,'試合'],[t.avg.toFixed(2),'平均'],[`${t.c1}`,'トップ'],[pct(t.rentai),'連対'],...(main ? [] : [[pct(t.avoid),'ラス回避']])].forEach(([v,k]) => { const sp = el('span'); sp.appendChild(el('b','num',v)); sp.appendChild(document.createTextNode(k)); line.appendChild(sp); });
+        tt.appendChild(line);
+        c.appendChild(tt);
+      }
+      cards.appendChild(c);
+    }
   }
 
   // matches
   const who = document.getElementById('who');
-  [...players].sort((a,b) => b.n-a.n || a.name.localeCompare(b.name,'ja')).forEach(p => who.appendChild(new Option(`${p.name}（${p.n}）`, p.name)));
   const list = document.getElementById('matchList');
   const moreBtn = document.getElementById('moreBtn');
+  const matchEmpty = document.getElementById('matchEmpty');
   const PAGE = 6; let showAll = false;
-  const GAMES = raw.games || {}; const UMA = raw.uma || {}; const openSet = new Set();
+  const openSet = new Set();
   moreBtn.addEventListener('click', () => { showAll = !showAll; renderMatches(); });
+  function renderWho(){
+    const S = BY_SEASON[cur];
+    who.replaceChildren(new Option('全選手',''));
+    [...S.players].sort((a,b) => b.n-a.n || a.name.localeCompare(b.name,'ja')).forEach(p => who.appendChild(new Option(`${p.name}（${p.n}）`, p.name)));
+  }
   function renderMatches(){
+    const S = BY_SEASON[cur];
     list.replaceChildren();
     const f = who.value;
-    const ds = [...dates].reverse().filter(d => !f || games.get(d).some(r => r.name === f));
+    const ds = [...S.dates].reverse().filter(d => !f || S.games.get(d).some(r => r.name === f));
+    matchEmpty.hidden = ds.length > 0;
+    matchEmpty.textContent = `${seasonName()}の試合はまだありません。`;
     moreBtn.hidden = ds.length <= PAGE;
     moreBtn.textContent = showAll ? '最近の試合だけ表示' : `すべての試合を表示（全${ds.length}試合）`;
+    const multiYear = cur === 'all';
     for (const d of (showAll ? ds : ds.slice(0, PAGE))) {
-      const g = games.get(d);
+      const g = S.games.get(d);
       const m = el('article','match' + (f && g[0].name === f ? ' hl' : '') + (openSet.has(d) ? ' open' : ''));
       m.tabIndex = 0; m.setAttribute('role','button'); m.setAttribute('aria-expanded', openSet.has(d));
-      m.setAttribute('aria-label', `${md(d)}の試合。タップでメモを表示`);
-      const dt = el('div','match-date'); dt.appendChild(el('b','num',md(d))); dt.appendChild(el('span','',g[0].pt ? '着順pt' : '点数のみ'));
+      m.setAttribute('aria-label', `${d.slice(0,4)}年${md(d)}の試合。タップでメモを表示`);
+      const dt = el('div','match-date');
+      if (multiYear) dt.appendChild(el('span','yr',d.slice(0,4)));
+      dt.appendChild(el('b','num',md(d))); dt.appendChild(el('span','',g[0].pt ? '着順pt' : '点数のみ'));
       m.appendChild(dt);
       const ol = el('ol');
       for (const r of g) {
@@ -529,14 +644,15 @@ footer .wrap{padding-block:20px;font-size:12px;color:var(--muted);display:flex;j
       if (gm) {
         const unitLabel = gm.u === 'pt' ? '半荘ごとのポイント' : (gm.u === '持ち点' ? '半荘ごとの持ち点（終了時の点数）' : '半荘ごとの点数');
         memo.appendChild(el('p','cap', unitLabel));
-        const fmt = (v) => gm.u === 'pt' ? (v > 0 ? '+' : v < 0 ? '−' : '±') + Math.abs(v) : gm.u === '持ち点' ? v.toLocaleString('ja-JP') : (v > 0 ? '+' : v < 0 ? '−' : '±') + Math.abs(v).toLocaleString('ja-JP');
+        const sg = (v) => v > 0 ? '+' : v < 0 ? '−' : '±';
+        const fmt = (v) => gm.u === 'pt' ? sg(v) + Math.abs(v) : gm.u === '持ち点' ? v.toLocaleString('ja-JP') : sg(v) + Math.abs(v).toLocaleString('ja-JP');
         const wrap = el('div','memo-tbl'); const t = el('table'); const th = el('thead'); const hr = el('tr');
         hr.appendChild(el('th','', '')); gm.n.forEach(nm => hr.appendChild(el('th','',nm))); th.appendChild(hr); t.appendChild(th);
         const tb = el('tbody');
-        gm.r.forEach((row,i) => { const tr = el('tr'); tr.appendChild(el('th','', `${i+1}`)); row.forEach(v => { const td = el('td', v < 0 && gm.u !== '持ち点' ? 'neg' : '', fmt(v)); tr.appendChild(td); }); tb.appendChild(tr); });
+        gm.r.forEach((row,i) => { const tr = el('tr'); tr.appendChild(el('th','', `${i+1}`)); row.forEach(v => { tr.appendChild(el('td', v < 0 && gm.u !== '持ち点' ? 'neg' : '', fmt(v))); }); tb.appendChild(tr); });
         t.appendChild(tb);
         const tf = el('tfoot'); const fr = el('tr'); fr.appendChild(el('th','', gm.u === '持ち点' ? '増減' : '合計'));
-        gm.n.forEach(nm => { const r = g.find(x => x.name === nm); const v = r ? r.score : null; const sc = v == null ? '—' : (r.pt ? (v > 0 ? '+' : v < 0 ? '−' : '±') + Math.abs(v) + 'pt' : (v > 0 ? '+' : v < 0 ? '−' : '±') + Math.round(Math.abs(v) * 1000).toLocaleString('ja-JP')); fr.appendChild(el('td', v < 0 ? 'neg' : '', sc)); });
+        gm.n.forEach(nm => { const r = g.find(x => x.name === nm); const v = r ? r.score : null; const sc = v == null ? '—' : (r.pt ? sg(v) + Math.abs(v) + 'pt' : sg(v) + Math.round(Math.abs(v) * 1000).toLocaleString('ja-JP')); fr.appendChild(el('td', v < 0 ? 'neg' : '', sc)); });
         tf.appendChild(fr); t.appendChild(tf); wrap.appendChild(t); memo.appendChild(wrap);
       } else memo.appendChild(el('p','empty','この試合のメモはまだありません。'));
       m.appendChild(memo);
@@ -547,7 +663,13 @@ footer .wrap{padding-block:20px;font-size:12px;color:var(--muted);display:flex;j
     }
   }
   who.addEventListener('change', () => { showAll = false; renderMatches(); });
-  renderMatches();
+
+  function renderAll(){
+    const S = BY_SEASON[cur];
+    renderTabs(); renderHero(S); renderTable(); renderCards(); renderWho(); renderMatches();
+    document.querySelectorAll('[data-season-name]').forEach(e => e.textContent = seasonName());
+  }
+  renderAll();
 })();
 </script>
 </body>
